@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLACKCODE APPAREL</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(180deg, #0e0e0e 0%, #111 100%);
+    color: white;
+    text-align: center;
+}
+
+header {
+    padding: 30px;
+    font-size: 32px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: #00ff88;
+}
+
+.checkout {
+    background: #1a1a1a;
+    padding: 30px;
+    margin: 30px auto;
+    max-width: 600px;
+    border-radius: 12px;
+}
+
+.checkout input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: none;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    padding: 40px;
+    max-width: 1600px;
+    margin: auto;
+}
+
+.card {
+    background: #1a1a1a;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 0 15px rgba(0,255,136,0.2);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 25px rgba(0,255,136,0.4);
+}
+
+.card img {
+    width: 100%;
+    height: 300px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    font-size: 15px;
+    min-height: 50px;
+}
+
+.price {
+    font-size: 22px;
+    font-weight: bold;
+    color: #00ff88;
+    margin: 10px 0 15px;
+}
+
+.size {
+    padding: 8px;
+    border-radius: 6px;
+    border: none;
+    margin-bottom: 15px;
+    width: 100%;
+}
+
+button {
+    background: #00ff88;
+    border: none;
+    padding: 12px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: 0.3s;
+    width: 100%;
+}
+
+button:hover {
+    background: #00cc6a;
+}
+</style>
+</head>
+
+<body>
+
+<header>BLACKCODE APPAREL</header>
+
+<div class="checkout">
+<h2>Dados para Entrega</h2>
+<input type="text" id="nome" placeholder="Seu nome">
+<input type="text" id="endereco" placeholder="Endereço completo">
+<input type="text" id="cidade" placeholder="Cidade">
+<input type="text" id="cep" placeholder="CEP">
+</div>
+
+<div class="container">
+
+<!-- TODOS OS 24 PRODUTOS -->
+
+<script>
+const produtos = [
+["scream_frover_ghostface.webp?v=1769640471&width=1080","Midnight Scream Tee"],
+["95.webp?v=1764272367&width=1080","Rebel 91 Street Tee"],
+["69.webp?v=1764272816&width=1080","Trap Legacy Vintage Tee"],
+["godfather_front_oversize.webp?v=1769123942&width=1080","Classic Mafia Poster Tee"],
+["frover_graff_logo.webp?v=1769640653&width=1080","Chrome Drip Logo Tee"],
+["overused_besocialordie_tee.webp?v=1769646258&width=1080","Social Rebellion Tee"],
+["74.webp?v=1764272102&width=1080","Dreamer Street Tee"],
+["ronaldinho_front.webp?v=1765567418&width=1080","Brazilian Magic 10 Tee"],
+["ronaldo_front.webp?v=1765567411&width=1080","Legendary 9 Street Tee"],
+["204.webp?v=1772320804&width=1080","Urban Crown Black Tee"],
+["mcgregor_front.webp?v=1771866350&width=1080","Elite Fighter Black Tee"],
+["beckham_front.webp?v=1767909886&width=1080","London 7 Street Tee"],
+["polera_kanye_ye_frover.webp?v=1765569946&width=1080","Masked Vision 2025 Tee"],
+["polera_jahseh_mughshot_xxxtentacion.webp?v=1765570027&width=1080","Underground Mugshot Tee"],
+["scarface_oversize.webp?v=1769380828&width=1080","Japanese Crime Poster Tee"],
+["mike_tyson_front.webp?v=1765560424&width=1080","89 Knockout Vintage Tee"],
+["counter_strike_frover.webp?v=1769641906&width=1080","Always With You CT Tee"],
+["cristiano_ronaldo_balondeoro_front.webp?v=1765567717&width=1080","Golden Trophy Icon Tee"],
+["mkultra_tee_front.webp?v=1769646086&width=1080","Secret Files MK Tee"],
+["20.webp?v=1764268539&width=1080","Grunge Spirit 94 Tee"],
+["156.webp?v=1764272766&width=1080","Street OG Classic Tee"],
+["r10_jogabonito_frover_black.webp?v=1770497810&width=1080","Brazilian Magic V2 Black"],
+["toyota_supra_frover_back.webp?v=1770191345&width=1080","Supra MK4 Street Tee"],
+["white_kanye_monochrome_frover_c22a424d-0b81-4f83-9438-b4061a9d178b.webp?v=1765570039&width=1080","Monochrome Vision Tee"]
+];
+
+const container = document.querySelector(".container");
+
+produtos.forEach(p => {
+container.innerHTML += `
+<div class="card">
+<img src="https://shopfrover.cl/cdn/shop/files/${p[0]}">
+<h3>${p[1]}</h3>
+<div class="price">R$ 59,90</div>
+<select class="size">
+<option>P</option>
+<option>M</option>
+<option>G</option>
+<option>GG</option>
+</select>
+<button onclick="comprar(this)">Comprar</button>
+</div>
+`;
+});
+
+function comprar(button){
+let card = button.parentElement;
+let produto = card.querySelector("h3").innerText;
+let tamanho = card.querySelector(".size").value;
+
+let nome = document.getElementById("nome").value;
+let endereco = document.getElementById("endereco").value;
+let cidade = document.getElementById("cidade").value;
+let cep = document.getElementById("cep").value;
+
+if(!nome || !endereco || !cidade || !cep){
+alert("Preencha todos os dados de entrega!");
+return;
+}
+
+let mensagem = `🛒 *NOVO PEDIDO BLACKCODE*
+
+Produto: ${produto}
+Tamanho: ${tamanho}
+Valor: R$ 59,90
+
+Nome: ${nome}
+Endereço: ${endereco}
+Cidade: ${cidade}
+CEP: ${cep}`;
+
+let numero = "556181666389";
+let url = `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
+window.open(url, "_blank");
+}
+</script>
+
+</div>
+
+</body>
+</html>
